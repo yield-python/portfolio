@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Kronos - Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 700px;
+            padding: 20px;
+            margin-top: -5vh; 
+        }
+
+        /* ПЛАШКА СО СКИЛЛАМИ */
+        .skills-badge {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 8px 20px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 10px;
+            cursor: default;
+            opacity: 0;
+            animation: fadeIn 0.8s forwards;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                        background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .skills-badge:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .job {
+            color: #666;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ИМЯ KRONOS */
+        h1 {
+            font-size: 58px;
+            font-weight: 700;
+            letter-spacing: -2px;
+            text-transform: lowercase;
+            margin-bottom: 35px;
+            opacity: 0;
+            animation: fadeIn 0.8s 0.3s forwards;
+            background: linear-gradient(to bottom, #fff, #555);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ОКОШКО КОДА С ЭФФЕКТОМ ПОДЪЕМА */
+        .code-window {
+            background: rgba(13, 17, 23, 0.8);
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            
+            /* Анимация появления */
+            opacity: 0;
+            animation: fadeIn 0.8s 0.5s forwards;
+
+            /* Плавность для эффекта наведения */
+            transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                        box-shadow 0.5s ease, 
+                        border-color 0.5s ease;
+        }
+
+        /* Эффект при наведении на окошко */
+        .code-window:hover {
+            transform: translateY(-10px); /* Поднимаем чуть выше плашки для акцента */
+            border-color: rgba(121, 192, 255, 0.3); /* Легкое синее свечение рамки */
+            box-shadow: 0 40px 80px rgba(0,0,0,0.7); /* Усиливаем тень */
+        }
+
+        .window-header {
+            background: rgba(22, 27, 34, 0.6);
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .dot { width: 11px; height: 11px; border-radius: 50%; opacity: 0.6; }
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+
+        .window-body {
+            padding: 25px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #c9d1d9;
+            min-height: 240px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background: #79c0ff;
+            margin-left: 5px;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(10px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        .keyword { color: #ff7b72; }
+        .variable { color: #79c0ff; }
+        .string { color: #a5d6ff; }
+        .comment { color: #8b949e; }
+        .prompt { color: #ff7b72; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div class="container">
+        <div class="skills-badge">
+            <div class="job">HTML • CSS • JS • PYTHON • VS CODE</div>
+        </div>
+        
+        <h1>kronos & hazyy</h1>
+
+        <div class="code-window">
+            <div class="window-header">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+            </div>
+            <div class="window-body">
+                <span id="typed-text"></span><span class="cursor" id="main-cursor"></span>
+                <div id="terminal-line" style="display:none; margin-top: 15px;">
+                    <span class="prompt">kronos@system:~$</span> <span class="cursor"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 50 },
+                "color": { "value": "#ffffff" },
+                "opacity": { "value": 0.1 },
+                "size": { "value": 1.5 },
+                "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.05 },
+                "move": { "enable": true, "speed": 0.8 }
+            }
+        });
+
+        const text = `const developer = {
+    user: "kronos",
+    location: "Russia, Yakutia",
+    stack: ["HTML", "Python", "JS"],
+    status: "Earn my dreams"
+};
+
+// system_ready: true
+// executing portfolio.sh...`;
+
+        const container = document.getElementById('typed-text');
+        const mainCursor = document.getElementById('main-cursor');
+        let index = 0;
+
+        function type() {
+            if (index < text.length) {
+                let char = text[index];
+                if (char === '\n') container.innerHTML += '<br>';
+                else if (char === ' ') container.innerHTML += '&nbsp;';
+                else container.innerHTML += char;
+                index++;
+                setTimeout(type, 20);
+            } else {
+                mainCursor.style.display = 'none';
+                highlight();
+                setTimeout(() => {
+                    document.getElementById('terminal-line').style.display = 'block';
+                }, 500);
+            }
+        }
+
+        function highlight() {
+            let html = container.innerHTML;
+            html = html.replace(/\b(const|let|var)\b/g, '<span class="keyword">$1</span>');
+            html = html.replace(/("[^"]*")/g, '<span class="string">$1</span>');
+            html = html.replace(/\b(user|location|stack|status|developer)\b/g, '<span class="variable">$1</span>');
+            html = html.replace(/(\/\/.*)/g, '<span class="comment">$1</span>');
+            container.innerHTML = html;
+        }
+
+        setTimeout(type, 1000);
+    </script>
+</body>
+</html>
